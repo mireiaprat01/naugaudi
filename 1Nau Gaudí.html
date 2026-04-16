@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitxa Tècnica: La Nau Gaudí a Mataró</title>
+    <style>
+        :root {
+            --primary: #1D9E75;
+            --accent: #e67e22;
+            --dark: #2c3e50;
+            --light-bg: #f4f7f6;
+        }
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background-color: var(--light-bg);
+            padding: 30px;
+        }
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        h1 { color: var(--primary); font-size: 2.2rem; border-bottom: 3px solid var(--primary); padding-bottom: 15px; margin-bottom: 30px; }
+        h2 { color: var(--accent); font-size: 1.5rem; margin-top: 40px; border-left: 4px solid var(--accent); padding-left: 15px; }
+        p { margin-bottom: 20px; text-align: justify; }
+        .feature-box {
+            background: #f9fdfc;
+            border: 1px solid #d1e9e0;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        .feature-box ul { padding-left: 20px; }
+        .feature-box li { margin-bottom: 10px; }
+        
+        /* Secció Interactiva */
+        .interactive-zone {
+            margin-top: 50px;
+            padding: 30px;
+            background: #fff9f4;
+            border: 2px dashed var(--accent);
+            border-radius: 12px;
+        }
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-top: 15px;
+            box-sizing: border-box;
+        }
+        .upload-btn {
+            margin: 20px 0;
+            display: block;
+        }
+        #preview-img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            display: none;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 1px solid #ddd;
+        }
+        .download-btn {
+            background: var(--primary);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 30px;
+            transition: 0.3s;
+        }
+        .download-btn:hover { background: #167a5b; }
+
+        @media print {
+            .no-print, .download-btn, input[type="file"] { display: none !important; }
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; width: 100%; padding: 0; }
+            .interactive-zone { border: none; background: white; padding: 0; }
+            textarea { border: none; overflow: visible; height: auto; font-style: italic; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>La Nau Gaudí: El Quilòmetre Zero del Geni</h1>
+
+    <section>
+        <h2>1. Innovació Arquitectònica: La ruptura amb el passat</h2>
+        <p>La Nau Gaudí (1883) no és només un edifici industrial; és el primer pas cap a la llibertat creativa d'Antoni Gaudí. En un moment on les fàbriques eren espais tancats i feixucs, Gaudí va introduir solucions que canviarien la història de l'arquitectura:</p>
+        <div class="feature-box">
+            <ul>
+                <li><strong>L'Arc Parabòlic:</strong> Per primera vegada, Gaudí utilitza l'arc parabòlic com a element estructural. A diferència de l'arc de mig punt (romà) o l'apuntat (gòtic), la paràbola distribueix les càrregues de manera natural, eliminant la necessitat de contraforts o gruixudes columnes interiors.</li>
+                <li><strong>Economia de materials:</strong> Utilitzant fusta de petites dimensions unida amb cargols (perns), va aconseguir cobrir una llum de gairebé 20 metres. Era una solució barata, lleugera i d'una elegància geomètrica visualment inèdita.</li>
+                <li><strong>Funcionalitat Diàfana:</strong> L'absència de columnes permetia una mobilitat total de la maquinària de blanqueig de cotó, adaptant l'espai a les necessitats de la producció industrial moderna.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>2. Significat per a Mataró: L'utopia obrera</h2>
+        <p>Per a la ciutat de Mataró, la Nau Gaudí representa l'orgull de ser l'escenari de la primera obra d'un geni universal, però també un símbol del seu passat cooperativista:</p>
+        <p>L'edifici va ser el cor de la <strong>Cooperativa Obrera Mataronense</strong>. En una època de conflictes socials, aquesta institució buscava una vida millor per als treballadors: habitatges dignes, escola, serveis sanitaris i un entorn de treball saludable. La Nau, amb els seus grans finestrals lateral que banyen l'espai de llum, és el reflex d'aquest ideal de progrés humà i justícia social que definia el Mataró industrial del segle XIX.</p>
+    </section>
+
+    <div class="interactive-zone">
+        <h2>📸 El teu registre de la visita</h2>
+        <p class="no-print">Pujar la foto del repte (la successió dels 13 arcs):</p>
+        <input type="file" accept="image/*" onchange="previewFile(this)">
+        <img id="preview-img" src="" alt="Foto del grup">
+
+        <h2>✍️ Reflexió Final</h2>
+        <p><em>Després d'analitzar l'estructura, com creus que la llum i l'amplitud d'aquesta nau afectaven l'estat d'ànim dels obrers en comparació amb un vapor tradicional fosc?</em></p>
+        <textarea id="answer" placeholder="Escriu aquí les teves conclusions..."></textarea>
+    </div>
+
+    <button class="download-btn no-print" onclick="window.print()">Generar Resum Final (PDF)</button>
+</div>
+
+<script>
+    function previewFile(input) {
+        const preview = document.getElementById('preview-img');
+        const file = input.files[0];
+        const reader = new FileReader();
+
+        reader.onloadend = function () {
+            preview.src = reader.result;
+            preview.style.display = 'block';
+        }
+
+        if (file) {
+            reader.readAsDataURL(file);
+        } else {
+            preview.src = "";
+            preview.style.display = 'none';
+        }
+    }
+</script>
+
+</body>
+</html>
